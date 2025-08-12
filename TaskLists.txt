@@ -1,0 +1,32 @@
+Learning Goals:
+-Sunday Basic Stuff
+    -basics
+    -operators
+    -control flow
+    -objects
+        -factory functions
+        -constructor functions
+        -dynamics
+        -value v reference types
+        -excercises
+
+    -Arrays just excercises
+    -functions
+
+-Monday - Advanced, Events Stuff too.
+1 - difference between observeables, promises & subjects in JavaScript
+    -practical examples of each
+    -multicast
+    -cancellable etc all that
+
+2 - Events
+    -event bubbling
+    -propgation
+    -clousures
+
+
+2 - Shadow DOM
+3 - How to create a module?
+
+
+-Tuesday - Prep questions & answers

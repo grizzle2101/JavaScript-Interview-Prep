@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Component Example</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!--Global Style-->
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <!--Usage of Component-->
+    <my-greeting name="World"></my-greeting>
+
+    <template id="greeting-template">
+      <!--Style-->
+      <style>
+        .card {
+          background-color: #ffffff;
+          border-radius: 0.75rem; /* rounded-xl */
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+            0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          padding: 1.5rem; /* p-6 */
+          width: 100%;
+          max-width: 24rem; /* max-w-sm */
+          text-align: center;
+          transition: transform 0.2s ease-in-out;
+        }
+        .card:hover {
+          transform: translateY(-4px);
+        }
+        h1 {
+          font-size: 1.5rem; /* text-2xl */
+          font-weight: 700; /* font-bold */
+          color: #1f2937; /* text-gray-900 */
+          margin-bottom: 0.5rem; /* mb-2 */
+        }
+        p {
+          color: #4b5563; /* text-gray-700 */
+        }
+      </style>
+      <div class="card">
+        <h1 id="greeting-title"></h1>
+        <p>This greeting is encapsulated within a custom web component!</p>
+      </div>
+    </template>
+
+    <script>
+      // Task 1 - Create Class, extends HTMLElement.
+      class MyGreeting extends HTMLElement {
+        constructor() {
+          super();
+
+          // Take Our Component/Template
+          const template = document.getElementById("greeting-template").content;
+
+          // Create a Shadow DOM and attach the template
+          this.attachShadow({ mode: "open" }).appendChild(
+            template.cloneNode(true)
+          );
+        }
+
+        // Called when the element is added to the DOM
+        connectedCallback() {
+          this.updateContent();
+        }
+
+        // A static method to specify which attributes to observe for changes
+        static get observedAttributes() {
+          return ["name"];
+        }
+
+        // Called when an observed attribute changes
+        attributeChangedCallback(name, oldValue, newValue) {
+          if (name === "name" && oldValue !== newValue) {
+            this.updateContent();
+          }
+        }
+
+        // A helper method to update the content
+        updateContent() {
+          const name = this.getAttribute("name") || "User";
+          const shadowTitle = this.shadowRoot.getElementById("greeting-title");
+          if (shadowTitle) {
+            shadowTitle.textContent = `Hello, ${name}!`;
+          }
+        }
+      }
+
+      // Define the custom element with a unique tag name
+      customElements.define("my-greeting", MyGreeting);
+    </script>
+  </body>
+</html>
